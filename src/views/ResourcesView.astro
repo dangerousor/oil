@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, localizePath, type Locale } from '../data/site';
+import { PRODUCTS, getCategoryMeta } from '../data/products';
+import { EXPORT_FAQS } from '../data/cases';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+
+const containerSpecs = [
+  {
+    pkg: isEn ? '18L / 20L Plastic or Steel Pails' : '18L / 20L 塑料桶或铁桶',
+    fit20gp: isEn ? '~800–960 pails (palletized)' : '约 800–960 桶（打托）',
+    notes: isEn ? 'Ideal for mixed-SKU trial orders & maintenance workshops' : '适合多型号拼柜试单与设备维保使用',
+  },
+  {
+    pkg: isEn ? '200L / 208L Steel Drums (170–230 kg)' : '200L / 208L 出口钢桶（170–230 kg）',
+    fit20gp: isEn ? '80 drums (20 pallets × 4 drums)' : '80 桶（20 托盘 × 4 桶）',
+    notes: isEn ? 'Most popular FCL export format; phosphate ester uses 230 kg drum' : '外贸整柜最主流包装；磷酸酯抗燃油采用 230kg 专用钢桶',
+  },
+  {
+    pkg: isEn ? '1000L IBC Tote Tanks' : '1000L IBC 吨桶',
+    fit20gp: isEn ? '18–20 IBCs (~18–20 MT)' : '18–20 个吨桶（约 18–20 吨）',
+    notes: isEn ? 'Lowest per-liter cost for bulk hydraulic, turbine & mining plants' : '单升成本最低，适合大宗液压油、汽轮机油与矿山支架液客户',
+  },
+  {
+    pkg: isEn ? '15–18 kg / 50 kg / 180 kg Grease Drums' : '15–18kg / 50kg / 180kg 润滑脂桶',
+    fit20gp: isEn ? '80 × 180kg drums or mixed pallets' : '80 桶（180kg）或混装托盘',
+    notes: isEn ? '400g grease-gun cartridges also available for distributors' : '同步供应 400g 便携黄油弹，满足代理商多规格分销',
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={localizePath('/resources', locale)}
+  title={isEn ? 'Export Documentation, TDS / MSDS Index & Buyer FAQ' : '出口清关支持、TDS / MSDS 目录与外贸常见问题'}
+  description={
+    isEn
+      ? 'Request English TDS, 16-section GHS MSDS, and batch COA across 21 flagship industrial lubricants. View 20GP container loading guide, MOQ, sample policy, and Qingdao Port export FAQs.'
+      : '集中查询 21 款主力出口油品 TDS / MSDS 索引、20GP 集装箱装柜参考、起订量 MOQ、免费试样政策与青岛港海运出口常见问答。'
+  }
+>
+  <section class="border-b border-line-dark bg-steel-900 py-12 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            {isEn ? 'Export Support, TDS / MSDS Directory & Buyer FAQ' : '出口清关支持、TDS / MSDS 目录与采购问答'}
+          </h1>
+          <p class="mt-3 text-sm leading-relaxed text-steel-200 sm:text-base">
+            {isEn
+              ? 'Everything overseas buyers, distributors, and plant engineers need to qualify ZHONGSHENG HANERGY — technical documentation index, ocean container packing guide, and commercial terms.'
+              : '为海外采购与设备工程师汇总全套准入资料：21 款主力产品英文 TDS / MSDS 索取索引、海运包装装柜参考与贸易条款说明。'}
+          </p>
+        </div>
+
+        {SITE.media.brochurePdfUrl ? (
+          <a
+            href={SITE.media.brochurePdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="self-start rounded bg-amber-400 px-5 py-2.5 text-sm font-semibold text-steel-950 hover:bg-amber-300 shrink-0"
+          >
+            {isEn ? 'Download Company Brochure (PDF)' : '下载英文版公司画册 (PDF)'}
+          </a>
+        ) : (
+          <button
+            type="button"
+            data-open-inquiry
+            data-inquiry-type="tds"
+            data-product-name={isEn ? 'Complete English Product Catalog & Company Profile PDF' : '索取完整英文版公司画册与产品总册 PDF'}
+            class="self-start rounded bg-amber-400 px-5 py-2.5 text-sm font-semibold text-steel-950 hover:bg-amber-300 cursor-pointer shrink-0"
+          >
+            {isEn ? 'Request Full English Catalog (PDF)' : '索取完整英文版电子画册 (PDF)'}
+          </button>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {/* Complete 21-Product TDS / MSDS Quick Index Table */}
+  <section class="py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
+      <div>
+        <h2 class="text-2xl font-bold text-ink-900">
+          {isEn ? 'Technical Data Sheet (TDS) & GHS MSDS Index' : '全系主力产品 TDS / MSDS 技术资料索引'}
+        </h2>
+        <p class="mt-1.5 text-sm text-ink-700">
+          {isEn
+            ? 'Click any product to inspect full lab specifications or request the latest English TDS, 16-section GHS MSDS, and batch COA.'
+            : '点击型号可直达在线理化参数页，或一键向技术团队索取对应英文版 TDS、16 项 GHS MSDS 及批次 COA。'}
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-md border border-line bg-surface">
+        <table class="w-full min-w-[720px] text-left text-sm">
+          <thead class="border-b border-line bg-steel-900 text-xs text-white">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-semibold">SKU</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{isEn ? 'Product Name' : '产品名称'}</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{isEn ? 'Series' : '所属系列'}</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{isEn ? 'Packaging' : '常规包装'}</th>
+              <th scope="col" class="px-4 py-3 font-semibold text-right">{isEn ? 'Documents' : '资料索取'}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {PRODUCTS.map((p) => {
+              const cat = getCategoryMeta(p.category);
+              return (
+                <tr class="hover:bg-canvas/70">
+                  <td class="px-4 py-3 font-mono text-xs font-semibold text-amber-600 whitespace-nowrap">{p.sku}</td>
+                  <td class="px-4 py-3 font-medium text-ink-900">
+                    <a href={localizePath(`/products/${p.slug}`, locale)} class="hover:text-amber-600 hover:underline">
+                      {p.name[locale]}
+                    </a>
+                  </td>
+                  <td class="px-4 py-3 text-xs text-ink-700 whitespace-nowrap">{cat.shortName[locale]}</td>
+                  <td class="px-4 py-3 text-xs text-ink-500">{p.packaging.slice(0, 2).join(' / ')}</td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <button
+                      type="button"
+                      data-open-inquiry
+                      data-inquiry-type="tds"
+                      data-product-name={`${p.sku} — ${p.name.en} (English TDS & GHS MSDS)`}
+                      class="rounded border border-steel-900 px-2.5 py-1 text-xs font-semibold text-steel-900 transition-colors hover:bg-steel-900 hover:text-white cursor-pointer"
+                    >
+                      TDS / MSDS
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* Ocean Container Packing & Loading Reference */}
+  <section class="border-y border-line bg-surface py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
+      <div>
+        <h2 class="text-2xl font-bold text-ink-900">
+          {isEn ? 'Standard Export Packaging & 20GP Loading Reference' : '出口包装规格与 20GP 集装箱装柜参考'}
+        </h2>
+        <p class="mt-1.5 text-sm text-ink-700">
+          {isEn
+            ? 'All drums and pails are shrink-wrapped and strapped onto export-compliant fumigation-free pallets at our Gaomi factory prior to Qingdao Port dispatch.'
+            : '所有钢桶与小桶均在山东高密工厂完成缠膜加固并打出口免熏蒸托盘，就近短驳至青岛港装船。'}
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-md border border-line bg-canvas">
+        <table class="w-full min-w-[600px] text-left text-sm">
+          <thead class="border-b border-line bg-surface-alt text-xs text-ink-700">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-semibold">{isEn ? 'Container Format' : '包装规格'}</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{isEn ? 'Typical 20GP Capacity' : '20GP 标箱参考装量'}</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{isEn ? 'Best Suited For' : '适用采购场景'}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line bg-surface">
+            {containerSpecs.map((row) => (
+              <tr>
+                <td class="px-4 py-3.5 font-semibold text-ink-900">{row.pkg}</td>
+                <td class="px-4 py-3.5 font-mono text-xs font-medium text-steel-900 tabular-spec">{row.fit20gp}</td>
+                <td class="px-4 py-3.5 text-sm text-ink-700">{row.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* Export Buyer FAQ */}
+  <section class="py-14">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <h2 class="text-2xl font-bold text-ink-900">
+        {isEn ? 'Frequently Asked Export Questions' : '海外买家高频出口问答（FAQ）'}
+      </h2>
+      <div class="space-y-3">
+        {EXPORT_FAQS.map((faq, idx) => (
+          <details open={idx === 0} class="group rounded-md border border-line bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-ink-900">
+              <span>{faq.question[locale]}</span>
+              <span class="font-mono text-lg text-ink-500 transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div class="border-t border-line px-5 py-4 text-sm leading-relaxed text-ink-700">
+              {faq.answer[locale]}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,369 @@
+---
+import { SITE, type Locale } from '../data/site';
+import { getUI } from '../data/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUI(locale);
+const d = t.drawer;
+---
+
+<div
+  id="inquiry-drawer"
+  class="fixed inset-0 z-50 hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="inquiry-drawer-title"
+  data-locale={locale}
+  data-email={SITE.contact.email}
+  data-whatsapp={SITE.contact.whatsappNumber}
+  data-endpoint={SITE.formEndpoint}
+  data-copied-label={d.copiedSummary}
+  data-copy-label={d.copySummary}
+  data-validation-error={d.validationError}
+>
+  {/* Backdrop */}
+  <div id="inquiry-backdrop" class="fixed inset-0 bg-steel-950/70 transition-opacity"></div>
+
+  {/* Right Slide-Over Panel */}
+  <div class="fixed inset-y-0 right-0 flex max-w-full pl-6">
+    <div class="drawer-enter relative flex w-screen max-w-lg flex-col bg-surface shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-line bg-steel-900 px-6 py-5 text-white">
+        <div>
+          <h2 id="inquiry-drawer-title" class="text-lg font-bold tracking-tight text-white">
+            {d.title}
+          </h2>
+          <p class="mt-1 text-xs leading-relaxed text-steel-300">{d.subtitle}</p>
+        </div>
+        <button
+          type="button"
+          id="inquiry-close-btn"
+          aria-label={locale === 'en' ? 'Close inquiry drawer' : '关闭询盘窗口'}
+          class="rounded p-1.5 text-steel-300 hover:bg-steel-800 hover:text-white cursor-pointer"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-5">
+        <form id="drawer-inquiry-form" class="space-y-4" novalidate>
+          {/* Inquiry Type */}
+          <fieldset>
+            <legend class="text-xs font-semibold text-ink-900">{d.requestType}</legend>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              {[
+                { val: 'quote', label: d.typeQuote },
+                { val: 'sample', label: d.typeSample },
+                { val: 'tds', label: d.typeTds },
+                { val: 'oem', label: d.typeOem },
+              ].map((opt, idx) => (
+                <label class="flex items-center gap-2 rounded border border-line bg-canvas px-3 py-2 text-xs font-medium text-ink-900 cursor-pointer has-[:checked]:border-steel-900 has-[:checked]:bg-amber-100">
+                  <input
+                    type="radio"
+                    name="inquiryType"
+                    value={opt.val}
+                    checked={idx === 0}
+                    class="accent-steel-900"
+                  />
+                  <span>{opt.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="drawer-product" class="block text-xs font-semibold text-ink-900">{d.productField}</label>
+            <input
+              id="drawer-product"
+              name="product"
+              type="text"
+              placeholder={d.productPlaceholder}
+              class="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink-900 placeholder:text-ink-500 focus:border-steel-900 focus:outline-none"
+            />
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="drawer-name" class="block text-xs font-semibold text-ink-900">{d.nameField}</label>
+              <input
+                id="drawer-name"
+                name="name"
+                type="text"
+                required
+                class="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink-900 focus:border-steel-900 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="drawer-company" class="block text-xs font-semibold text-ink-900">{d.companyField}</label>
+              <input
+                id="drawer-company"
+                name="company"
+                type="text"
+                required
+                class="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink-900 focus:border-steel-900 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="drawer-country" class="block text-xs font-semibold text-ink-900">{d.countryField}</label>
+              <input
+                id="drawer-country"
+                name="country"
+                type="text"
+                required
+                class="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink-900 focus:border-steel-900 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="drawer-email" class="block text-xs font-semibold text-ink-900">{d.emailField}</label>
+              <input
+                id="drawer-email"
+                name="email"
+                type="email"
+                required
+                class="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink-900 focus:border-steel-900 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="drawer-whatsapp" class="block text-xs font-semibold text-ink-900">{d.whatsappField}</label>
+            <input
+              id="drawer-whatsapp"
+              name="phone"
+              type="text"
+              class="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink-900 focus:border-steel-900 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="drawer-volume" class="block text-xs font-semibold text-ink-900">{d.volumeField}</label>
+            <select
+              id="drawer-volume"
+              name="volume"
+              class="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink-900 focus:border-steel-900 focus:outline-none"
+            >
+              {d.volumeOptions.map((v) => <option value={v}>{v}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="drawer-notes" class="block text-xs font-semibold text-ink-900">{d.notesField}</label>
+            <textarea
+              id="drawer-notes"
+              name="notes"
+              rows={3}
+              placeholder={d.notesPlaceholder}
+              class="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink-900 placeholder:text-ink-500 focus:border-steel-900 focus:outline-none"
+            ></textarea>
+          </div>
+
+          <p id="drawer-error" class="hidden rounded border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-800"></p>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="submit"
+              class="w-full rounded bg-steel-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-steel-800 cursor-pointer"
+            >
+              {SITE.formEndpoint ? d.submitDirect : d.submitEmail}
+            </button>
+            <button
+              type="button"
+              id="drawer-wa-btn"
+              class="w-full rounded border border-line bg-amber-100 px-4 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:bg-amber-300/60 cursor-pointer"
+            >
+              {d.submitWhatsApp}
+            </button>
+          </div>
+        </form>
+
+        {/* Ready / Confirmation View */}
+        <div id="drawer-success" class="hidden space-y-4">
+          <div class="rounded-md border border-line bg-canvas p-4">
+            <h3 class="text-base font-bold text-ink-900">{d.successTitle}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-700">{d.successBody}</p>
+            <pre
+              id="drawer-summary-preview"
+              class="mt-3 max-h-56 overflow-y-auto whitespace-pre-wrap rounded border border-line bg-surface p-3 font-mono text-xs text-ink-700"
+            ></pre>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <a
+              id="drawer-mailto-link"
+              href="#"
+              class="w-full rounded bg-steel-900 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-steel-800"
+            >
+              {d.submitEmail}
+            </a>
+            <a
+              id="drawer-wa-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full rounded bg-amber-400 px-4 py-2.5 text-center text-sm font-semibold text-steel-950 hover:bg-amber-300"
+            >
+              {d.submitWhatsApp}
+            </a>
+            <button
+              type="button"
+              id="drawer-copy-btn"
+              class="w-full rounded border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink-900 hover:bg-canvas cursor-pointer"
+            >
+              {d.copySummary}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const drawer = document.getElementById('inquiry-drawer');
+    if (!drawer) return;
+    const backdrop = document.getElementById('inquiry-backdrop');
+    const closeBtn = document.getElementById('inquiry-close-btn');
+    const form = document.getElementById('drawer-inquiry-form');
+    const productInput = document.getElementById('drawer-product');
+    const errorEl = document.getElementById('drawer-error');
+    const successEl = document.getElementById('drawer-success');
+    const previewEl = document.getElementById('drawer-summary-preview');
+    const mailtoLink = document.getElementById('drawer-mailto-link');
+    const waLink = document.getElementById('drawer-wa-link');
+    const copyBtn = document.getElementById('drawer-copy-btn');
+    const waDirectBtn = document.getElementById('drawer-wa-btn');
+
+    const emailTo = drawer.dataset.email || 'export@zshanergy-lube.com';
+    const waPhone = drawer.dataset.whatsapp || '';
+    const endpoint = drawer.dataset.endpoint || '';
+
+    function openDrawer(productName, type) {
+      if (form && successEl) {
+        form.classList.remove('hidden');
+        successEl.classList.add('hidden');
+      }
+      if (errorEl) errorEl.classList.add('hidden');
+      if (productInput && productName) productInput.value = productName;
+      if (type && form) {
+        const radio = form.querySelector('input[name="inquiryType"][value="' + type + '"]');
+        if (radio) radio.checked = true;
+      }
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const firstFocusable = productInput && !productInput.value ? productInput : document.getElementById('drawer-name');
+      if (firstFocusable) firstFocusable.focus();
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('[data-open-inquiry]');
+      if (!trigger) return;
+      e.preventDefault();
+      openDrawer(trigger.getAttribute('data-product-name') || '', trigger.getAttribute('data-inquiry-type') || 'quote');
+    });
+
+    backdrop?.addEventListener('click', closeDrawer);
+    closeBtn?.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) closeDrawer();
+    });
+
+    function buildSummary() {
+      const fd = new FormData(form);
+      const type = String(fd.get('inquiryType') || 'quote').toUpperCase();
+      const product = String(fd.get('product') || 'General Industrial Lubricants').trim();
+      const name = String(fd.get('name') || '').trim();
+      const company = String(fd.get('company') || '').trim();
+      const country = String(fd.get('country') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const volume = String(fd.get('volume') || '').trim();
+      const notes = String(fd.get('notes') || '').trim();
+
+      const lines = [
+        'Inquiry Type: ' + type,
+        'Target Product: ' + product,
+        'Name: ' + (name || '-'),
+        'Company: ' + (company || '-'),
+        'Country / Port: ' + (country || '-'),
+        'Email: ' + (email || '-'),
+        phone ? 'WhatsApp / Phone: ' + phone : null,
+        'Volume / Packaging: ' + volume,
+        notes ? 'Operating Conditions / Notes:\n' + notes : null,
+      ].filter(Boolean);
+
+      return {
+        subject: '[ZHONGSHENG HANERGY ' + type + '] ' + product + (company ? ' - ' + company : ''),
+        body: lines.join('\n'),
+        valid: Boolean(name && company && country && email && email.includes('@')),
+      };
+    }
+
+    waDirectBtn?.addEventListener('click', function () {
+      const data = buildSummary();
+      const url = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(data.subject + '\n\n' + data.body);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    form?.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const data = buildSummary();
+      if (!data.valid) {
+        if (errorEl) {
+          errorEl.textContent = drawer.dataset.validationError || 'Please complete required fields.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+      if (errorEl) errorEl.classList.add('hidden');
+
+      const mailHref = 'mailto:' + emailTo + '?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(data.body);
+      const waHref = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(data.subject + '\n\n' + data.body);
+
+      if (endpoint) {
+        try {
+          await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ subject: data.subject, message: data.body }),
+          });
+        } catch (_) {
+          // Graceful fallback still shows copy/email/WhatsApp links below
+        }
+      }
+
+      if (previewEl) previewEl.textContent = data.subject + '\n\n' + data.body;
+      if (mailtoLink) mailtoLink.href = mailHref;
+      if (waLink) waLink.href = waHref;
+      form.classList.add('hidden');
+      successEl?.classList.remove('hidden');
+
+      if (!endpoint) {
+        window.location.href = mailHref;
+      }
+    });
+
+    copyBtn?.addEventListener('click', async function () {
+      if (!previewEl) return;
+      try {
+        await navigator.clipboard.writeText(previewEl.textContent || '');
+        copyBtn.textContent = drawer.dataset.copiedLabel || 'Copied';
+        setTimeout(function () {
+          copyBtn.textContent = drawer.dataset.copyLabel || 'Copy';
+        }, 2000);
+      } catch (_) {}
+    });
+  })();
+</script>

@@ -1,0 +1,478 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductVisual from '../components/ProductVisual.astro';
+import { SITE, localizePath, buildWhatsAppUrl, type Locale } from '../data/site';
+import { getUI } from '../data/i18n';
+import { CATEGORIES, INDUSTRIES, getFeaturedProducts, PRODUCTS } from '../data/products';
+import { CASE_STUDIES } from '../data/cases';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUI(locale);
+const isEn = locale === 'en';
+const productsUrl = localizePath('/products', locale);
+const featured = getFeaturedProducts();
+
+const quickConditions = [
+  {
+    label: isEn ? 'Steam Turbine EHC Fire-Resistant' : '汽轮机 EHC 抗燃液压油',
+    spec: 'HFDR · 567°C Auto-Ignition',
+    href: localizePath('/products/triaryl-phosphate-ester-ehc', locale),
+  },
+  {
+    label: isEn ? 'Ball Mill & Kiln Open Gear' : '球磨机 / 回转窑开式齿轮',
+    spec: '6,000–18,000 cSt · FZG ≥14',
+    href: localizePath('/products/synthetic-open-gear-lubricant', locale),
+  },
+  {
+    label: isEn ? '200°C+ Oven High-Temp Chain' : '200℃+ 烘房高温链条油',
+    spec: '270°C Flash · 7.5 mg Coking',
+    href: localizePath('/products/synthetic-high-temp-chain-oil', locale),
+  },
+  {
+    label: isEn ? 'Biogas / Landfill Gas Engine' : '沼气 / 填埋气发电内燃机油',
+    spec: '4,000–6,000h · Ash <0.6–1.0%',
+    href: localizePath('/products/low-ash-gas-engine-oil', locale),
+  },
+  {
+    label: isEn ? 'Wind Turbine Pitch & Bearing' : '风电变桨开齿与主轴轴承脂',
+    spec: '-40°C Cold Flow · Anti-Fretting',
+    href: localizePath('/products/wind-turbine-pitch-bearing-grease', locale),
+  },
+  {
+    label: isEn ? 'Coal Mining Roof Support Fluid' : '煤矿液压支架浓缩液 (HFAS)',
+    spec: '5% Concentrate · Hard-Water Stable',
+    href: localizePath('/products/coal-mining-hfas-concentrate', locale),
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: isEn ? 'Share Equipment or Competitor Grade' : '告知工况或现用进口型号',
+    desc: isEn
+      ? 'Tell us your operating temperature, load, gas medium, or current oil brand.'
+      : '提供设备类型、工作温度、载荷、气源或计划替换的现有品牌型号。',
+  },
+  {
+    num: '02',
+    title: isEn ? 'Engineering Match & TDS / MSDS' : '工程师匹配并发送 TDS / MSDS',
+    desc: isEn
+      ? 'Receive cross-reference recommendations, English TDS, GHS MSDS, and FOB/CIF pricing within 24h.'
+      : '24 小时内出具油品匹配方案、英文版 TDS、海运 MSDS 及 FOB 青岛/CIF 报价。',
+  },
+  {
+    num: '03',
+    title: isEn ? 'Free Lab & Field Sample Testing' : '寄送免费小样上机或化验测试',
+    desc: isEn
+      ? 'Validate viscosity, thermal stability, or miscibility in your own lab before bulk commitment.'
+      : '支持 1–5 L/kg 样品寄送，便于客户实验室化验或现场小批上机实测。',
+  },
+  {
+    num: '04',
+    title: isEn ? 'Bulk Production, OEM & Qingdao Port Export' : '批量生产 / OEM 贴牌与青岛港发货',
+    desc: isEn
+      ? 'Flexible 18L, 200L, 230kg drums or 1000L IBC totes with batch COA shipped ~70 km via Qingdao Port.'
+      : '支持 18L/200L/230kg 钢桶及 1000L IBC 吨桶与 OEM 贴牌，距青岛港约 70 公里高效出运。',
+  },
+];
+
+const waGeneral = buildWhatsAppUrl(
+  isEn
+    ? 'Hello ZHONGSHENG HANERGY, I would like to request your export product catalog and sample policy.'
+    : '您好中圣汉能，我想索取外贸产品目录与试样/报价说明。'
+);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={localizePath('/', locale)}
+  title={
+    isEn
+      ? 'ZHONGSHENG HANERGY | Specialty & Industrial Lubricants Manufacturer in China'
+      : '中圣汉能（山东）能源科技有限公司 | 工业特种润滑油与润滑脂出口源头工厂'
+  }
+  description={
+    isEn
+      ? 'Direct Chinese manufacturer of specialty industrial lubricants and greases: EHC phosphate ester fluids, synthetic open gear oils, high-temperature chain oils, PFPE greases, and OEM export supply via Qingdao Port.'
+      : '中圣汉能（山东）能源科技有限公司，山东高密 20,000+㎡ 自有工厂，联合中国海洋大学产学研，专营 EHC 磷酸酯抗燃液压油、全合成开式齿轮油、高温链条油、特种润滑脂与 OEM 外贸出口。'
+  }
+>
+  {/* 1. Asymmetric Industrial Hero + Operating-Condition Quick Selector */}
+  <section class="border-b border-line-dark bg-steel-900 text-white">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div class="grid items-start gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+            {isEn
+              ? 'Engineered Specialty & Industrial Lubricants — Direct from Our Shandong Factory'
+              : '专注高温、重载与苛刻工况的工业特种润滑油/脂源头制造商'}
+          </h1>
+
+          <p class="max-w-2xl text-base leading-relaxed text-steel-200 sm:text-lg">
+            {isEn
+              ? 'Backed by 50+ years of nano-additive research with Ocean University of China and a 20,000+ m² ISO 9001 & 14001 certified plant near Qingdao Port. We supply drop-in specialty replacements, bulk industrial fluids, and OEM/ODM private-label manufacturing worldwide.'
+              : '依托中国海洋大学材料与工程研究院 50 余年纳米添加剂技术积累，立足山东高密 20,000+㎡ ISO 9001 & 14001 双认证自有工厂（紧邻青岛港），面向全球工业买家提供特种润滑油替代方案、大宗工业油直供与 OEM/ODM 定制出口。'}
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-1 text-xs font-medium text-steel-200">
+            <span class="rounded border border-steel-700 bg-steel-800 px-3 py-1.5">ISO 9001 &amp; ISO 14001</span>
+            <span class="rounded border border-steel-700 bg-steel-800 px-3 py-1.5">
+              {isEn ? 'Qingdao Port Direct Export (~70 km)' : '紧邻青岛港（约 70 km）海运直发'}
+            </span>
+            <span class="rounded border border-steel-700 bg-steel-800 px-3 py-1.5">
+              {isEn ? 'Free Lab Samples · OEM / ODM' : '支持免费小样测试 · OEM / ODM 贴牌'}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={productsUrl}
+              class="inline-flex items-center justify-center rounded bg-amber-400 px-6 py-3 text-sm font-semibold text-steel-950 transition-colors hover:bg-amber-300"
+            >
+              {isEn ? 'Explore 21 Flagship Products' : '浏览 21 款主力出口油品'}
+            </a>
+            <button
+              type="button"
+              data-open-inquiry
+              data-inquiry-type="tds"
+              class="inline-flex items-center justify-center rounded border border-steel-300/40 bg-steel-800 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-amber-400 hover:bg-steel-700 cursor-pointer"
+            >
+              {t.common.requestTds}
+            </button>
+          </div>
+        </div>
+
+        {/* Right: Interactive Operating-Condition Quick Finder */}
+        <div class="lg:col-span-5">
+          <div class="rounded-md border border-line-dark bg-steel-800/90 p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-line-dark pb-3.5">
+              <h2 class="text-base font-bold text-white">
+                {isEn ? 'Quick Duty Selector' : '按苛刻工况直达油品'}
+              </h2>
+              <span class="font-mono text-xs text-amber-300">{PRODUCTS.length} {isEn ? 'Flagship SKUs' : '款主力型号'}</span>
+            </div>
+            <ul class="divide-y divide-line-dark">
+              {quickConditions.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="group flex items-center justify-between gap-3 py-3 text-sm transition-colors hover:text-amber-300"
+                  >
+                    <span class="min-w-0">
+                      <span class="block font-medium text-white group-hover:text-amber-300">{item.label}</span>
+                      <span class="mt-0.5 block font-mono text-xs text-steel-300 tabular-spec">{item.spec}</span>
+                    </span>
+                    <span class="shrink-0 font-mono text-steel-300 transition-transform group-hover:translate-x-1 group-hover:text-amber-300" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-3 pt-3 border-t border-line-dark flex items-center justify-between text-xs">
+              <span class="text-steel-300">{isEn ? 'Need another industrial grade?' : '需要目录外特殊配方？'}</span>
+              <button
+                type="button"
+                data-open-inquiry
+                data-inquiry-type="oem"
+                class="font-semibold text-amber-300 hover:underline cursor-pointer"
+              >
+                {isEn ? 'Ask Our Engineers →' : '联系工程师匹配 →'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. Proof Strip (4-Column Architectural Hairline Ledger) */}
+  <section class="border-b border-line bg-surface">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        {SITE.metrics.map((m) => (
+          <div class="py-7 sm:px-6 first:sm:pl-0 last:lg:pr-0">
+            <div class="font-display text-2xl font-bold tracking-tight text-steel-900 tabular-spec">{m.value}</div>
+            <div class="mt-1 text-sm font-semibold text-ink-900">{m.label[locale]}</div>
+            <p class="mt-1 text-xs leading-relaxed text-ink-500">{m.detail[locale]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 3. Select by Industry — Structured Engineering Index Table */}
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl font-bold text-ink-900 sm:text-3xl">
+            {isEn ? 'Lubrication Solutions by Industrial Sector' : '按目标出口行业与设备痛点选油'}
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+            {isEn
+              ? 'Select your plant environment to jump straight into compatible synthetic fluids, greases, and operating-condition data.'
+              : '直接点击对应重工与制造场景，筛选适配的合成油品、高温特种脂及理化参数。'}
+          </p>
+        </div>
+        <a
+          href={localizePath('/applications', locale)}
+          class="text-sm font-semibold text-amber-600 hover:underline shrink-0"
+        >
+          {isEn ? 'View All Sector Solutions & Cases →' : '查看全部行业方案与案例 →'}
+        </a>
+      </div>
+
+      <div class="mt-8 overflow-hidden rounded-md border border-line bg-surface">
+        <div class="divide-y divide-line">
+          {INDUSTRIES.map((ind) => (
+            <a
+              href={`${productsUrl}?industry=${ind.id}`}
+              class="group grid gap-4 px-5 py-5 transition-colors hover:bg-canvas md:grid-cols-12 md:items-center sm:px-6"
+            >
+              <div class="md:col-span-3">
+                <h3 class="text-base font-bold text-ink-900 group-hover:text-amber-600 transition-colors">
+                  {ind.name[locale]}
+                </h3>
+                <span class="mt-1 inline-block font-mono text-xs font-medium text-amber-600 tabular-spec">
+                  {ind.tempOrLoadTag}
+                </span>
+              </div>
+              <p class="text-sm leading-relaxed text-ink-700 md:col-span-5">
+                {ind.painPoint[locale]}
+              </p>
+              <div class="flex items-center justify-between gap-4 md:col-span-4">
+                <span class="text-xs font-semibold text-ink-900">{ind.recommendedSeries[locale]}</span>
+                <span class="shrink-0 font-mono text-sm font-semibold text-ink-500 transition-transform group-hover:translate-x-1 group-hover:text-amber-600" aria-hidden="true">
+                  →
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 4. Seven Series Directory + Featured Flagship Products */}
+  <section class="border-y border-line bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl font-bold text-ink-900 sm:text-3xl">
+            {isEn ? 'Flagship Export Lubricant Matrix' : '主力出口产品系列与王牌型号'}
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+            {isEn
+              ? '7 structured industrial series spanning high-margin specialty drop-in replacements and core bulk export grades — backed by 50+ active plant formulations.'
+              : '整合 7 大国际标准工业润滑系列，兼顾高门槛进口替代特种油与高周转大宗出口油品，底层覆盖 50+ 在产成熟配方。'}
+          </p>
+        </div>
+        <a href={productsUrl} class="inline-flex items-center text-sm font-semibold text-amber-600 hover:underline shrink-0">
+          {t.nav.allProducts} →
+        </a>
+      </div>
+
+      {/* 7-Series Quick Pills */}
+      <div class="mt-7 flex flex-wrap gap-2">
+        {CATEGORIES.map((cat) => (
+          <a
+            href={`${productsUrl}?category=${cat.id}`}
+            class="inline-flex items-center gap-2 rounded border border-line bg-canvas px-3.5 py-2 text-xs font-semibold text-ink-900 transition-colors hover:border-steel-900 hover:bg-steel-900 hover:text-white"
+          >
+            <span class="font-mono text-[11px] text-amber-600">{cat.code}</span>
+            <span>{cat.shortName[locale]}</span>
+          </a>
+        ))}
+      </div>
+
+      {/* Featured Flagship Grid */}
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {featured.map((product) => (
+          <article class="flex flex-col overflow-hidden rounded-md border border-line bg-surface transition-shadow hover:shadow-md">
+            <a href={localizePath(`/products/${product.slug}`, locale)} class="block">
+              <ProductVisual product={product} size="card" />
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-base font-bold leading-snug text-ink-900">
+                <a href={localizePath(`/products/${product.slug}`, locale)} class="hover:text-amber-600 transition-colors">
+                  {product.name[locale]}
+                </a>
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-700 line-clamp-2">
+                {product.tagline[locale]}
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {product.gradeBadges.map((badge) => (
+                  <span class="rounded bg-canvas px-2 py-0.5 font-mono text-[11px] font-medium text-ink-700 tabular-spec">
+                    {badge}
+                  </span>
+                ))}
+              </div>
+              <div class="mt-auto pt-5">
+                <div class="flex items-center justify-between border-t border-line pt-4">
+                  <a
+                    href={localizePath(`/products/${product.slug}`, locale)}
+                    class="text-sm font-semibold text-steel-900 hover:text-amber-600"
+                  >
+                    {t.common.learnMore} →
+                  </a>
+                  <button
+                    type="button"
+                    data-open-inquiry
+                    data-inquiry-type="tds"
+                    data-product-name={`${product.sku} — ${product.shortTitle.en}`}
+                    class="text-xs font-semibold text-amber-600 hover:underline cursor-pointer"
+                  >
+                    TDS / Quote
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 5. Deep Steel Authority Band: Field Validation + Factory & Video Tour */}
+  <section class="bg-steel-900 py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">
+            {isEn
+              ? 'Proven Under Harsh Industrial Conditions — Verified by Plant Engineers'
+              : '历经严苛工业现场验证，以研发与实测替代进口品牌'}
+          </h2>
+          <p class="max-w-2xl text-sm leading-relaxed text-steel-200 sm:text-base">
+            {isEn
+              ? 'Our formulations combine 6 national patents, 10 utility models, peer-reviewed Carbon journal research, and Ocean University of China nano-additive technology — validated across power generation, metallurgy, alumina milling, and automotive paint ovens.'
+              : '手握 6 项国家专利、10 项实用新型专利及美国《Carbon》期刊专业论文，深度融合中国海洋大学纳米添加剂成果，已在大型电厂、氧化铝磨煤机、汽车高温喷涂线等标杆工况中替代进口品牌并稳定运行。'}
+          </p>
+        </div>
+
+        {/* Factory Tour Video Facade Card (Loads Only on Click) */}
+        <div class="lg:col-span-5">
+          <button
+            type="button"
+            data-open-video
+            data-video-url={SITE.media.factoryVideoUrl}
+            class="group flex w-full items-center justify-between gap-4 rounded-md border border-line-dark bg-steel-800 p-5 text-left transition-colors hover:border-amber-400 cursor-pointer"
+          >
+            <div class="flex items-center gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-400 text-steel-950 transition-transform group-hover:scale-105">
+                <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+              <div>
+                <span class="block text-sm font-bold text-white">
+                  {isEn ? 'Watch Factory & QC Lab Tour' : '观看山东高密工厂与实验室巡礼'}
+                </span>
+                <span class="mt-0.5 block text-xs text-steel-300">
+                  {isEn
+                    ? `Blending Kettles · Drum Filling · Tribology QC (${SITE.media.factoryVideoDuration})`
+                    : `调合釜产线 · 灌装车间 · 理化品控实验室（支持实拍连线）`}
+                </span>
+              </div>
+            </div>
+            <span class="font-mono text-xs font-semibold text-amber-300">PLAY</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 3 Sanitized Real Case Study Ledger Columns */}
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        {CASE_STUDIES.map((cs) => (
+          <div class="flex flex-col justify-between rounded-md border border-line-dark bg-steel-800/80 p-6">
+            <div>
+              <h3 class="text-base font-bold leading-snug text-white">{cs.title[locale]}</h3>
+              <p class="mt-1.5 text-xs font-medium text-amber-300">{cs.equipment[locale]}</p>
+              <dl class="mt-4 space-y-3 text-sm">
+                <div>
+                  <dt class="text-xs font-semibold text-steel-300">{isEn ? 'Challenge' : '原工况痛点'}</dt>
+                  <dd class="mt-0.5 leading-relaxed text-steel-200">{cs.challenge[locale]}</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold text-steel-300">{isEn ? 'Verified Outcome' : '替换实测效果'}</dt>
+                  <dd class="mt-0.5 leading-relaxed text-white">{cs.result[locale]}</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-2 border-t border-line-dark pt-4">
+              {cs.metrics.map((m) => (
+                <div>
+                  <div class="font-mono text-sm font-bold text-amber-300 tabular-spec">{m.value}</div>
+                  <div class="mt-0.5 text-[11px] text-steel-300">{m.label[locale]}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 6. Sequential 4-Step Export & Free Sample Process + Bottom Action Strip */}
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold text-ink-900 sm:text-3xl">
+          {isEn ? 'Streamlined Export Sampling & OEM Workflow' : '透明高效的外贸试样与 OEM 出口流程'}
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
+          {isEn
+            ? 'Built to eliminate technical risk for overseas distributors, EPC contractors, and industrial end-users switching suppliers.'
+            : '用清晰的技术匹配与免费小样测试流程，消除海外新买家首次合作与替换进口品牌的顾虑。'}
+        </p>
+      </div>
+
+      <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s) => (
+          <li class="border-t-2 border-steel-900 pt-4">
+            <span class="font-mono text-sm font-bold text-amber-600">{s.num}</span>
+            <h3 class="mt-2 text-base font-bold text-ink-900">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">{s.desc}</p>
+          </li>
+        ))}
+      </ol>
+
+      {/* Bottom Direct Conversion Banner */}
+      <div class="mt-14 flex flex-col items-start justify-between gap-6 rounded-md border border-line bg-surface p-7 sm:flex-row sm:items-center sm:p-9">
+        <div class="max-w-2xl">
+          <h2 class="text-xl font-bold text-ink-900 sm:text-2xl">
+            {isEn
+              ? 'Ready to Cross-Reference a Lubricant or Request Free Test Samples?'
+              : '有具体设备工况或待替换的进口油品？直接发给工程师评估'}
+          </h2>
+          <p class="mt-2 text-sm text-ink-700">
+            {isEn
+              ? 'Receive English TDS, GHS MSDS, batch COA capability, and FOB Qingdao / CIF quotes within 24 hours.'
+              : '24 小时内获取对口产品英文版 TDS、海运 MSDS、小样寄送方案与 FOB 青岛 / CIF 报价。'}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button
+            type="button"
+            data-open-inquiry
+            data-inquiry-type="sample"
+            class="rounded bg-steel-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-steel-800 cursor-pointer"
+          >
+            {t.common.requestQuote}
+          </button>
+          <a
+            href={waGeneral}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded bg-amber-400 px-5 py-3 text-sm font-semibold text-steel-950 transition-colors hover:bg-amber-300"
+          >
+            {t.common.askWhatsApp} ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

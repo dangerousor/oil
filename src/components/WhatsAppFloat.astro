@@ -1,0 +1,30 @@
+---
+import { buildWhatsAppUrl, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  productContext?: string;
+}
+
+const { locale, productContext } = Astro.props;
+const defaultMsg = productContext
+  ? locale === 'en'
+    ? `Hello ZHONGSHENG HANERGY, I am interested in ${productContext}. Could you share the English TDS, MSDS, and export quote?`
+    : `您好中圣汉能，我想咨询产品 ${productContext} 的英文 TDS、MSDS 与出口报价。`
+  : locale === 'en'
+    ? 'Hello ZHONGSHENG HANERGY, I would like to inquire about your industrial lubricants, samples, or OEM cooperation.'
+    : '您好中圣汉能，我想咨询贵司工业润滑油/脂的出口报价、样品或 OEM 合作。';
+
+const waHref = buildWhatsAppUrl(defaultMsg);
+---
+
+<a
+  href={waHref}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={locale === 'en' ? 'Chat with our export team on WhatsApp' : '通过 WhatsApp 联系外贸团队'}
+  class="fixed bottom-5 right-5 z-30 hidden sm:inline-flex items-center gap-2 rounded-full border border-steel-700 bg-steel-900 px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-colors hover:border-amber-400 hover:bg-steel-800"
+>
+  <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+  <span>WhatsApp</span>
+</a>

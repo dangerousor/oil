@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../data/site';
+import { INDUSTRIES, PRODUCTS } from '../data/products';
+import { CASE_STUDIES, TECHNICAL_GUIDES } from '../data/cases';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const productsBase = localizePath('/products', locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={localizePath('/applications', locale)}
+  title={isEn ? 'Industrial Applications, Field Cases & Lubrication Guides' : '重工业应用场景、替代案例与选油技术指南'}
+  description={
+    isEn
+      ? 'Explore proven lubrication solutions across power generation, mining & cement, wind energy, steel metallurgy, automotive curing ovens, and marine fleets.'
+      : '涵盖电力能源、矿山水泥、风电、钢铁冶金、汽车烘房及远洋船舶等苛刻工业工况的润滑解决方案、真实替换案例与英文选油技术指南。'
+  }
+>
+  <section class="border-b border-line-dark bg-steel-900 py-12 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          {isEn ? 'Industrial Applications & Verified Field Cases' : '行业润滑解决方案与现场验证案例'}
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-steel-200 sm:text-base">
+          {isEn
+            ? 'Real operating-condition solutions engineered to stop scuffing, eliminate oven coking, and replace imported specialty lubricants across six core heavy industries.'
+            : '针对六大核心重工业的真实摩擦学难题，提供经过电厂、矿山与大型制造工厂验证的高可靠性润滑替代方案。'}
+        </p>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2">
+        {INDUSTRIES.map((ind) => (
+          <a
+            href={`#${ind.id}`}
+            class="rounded border border-steel-700 bg-steel-800 px-3 py-1.5 text-xs font-medium text-steel-200 transition-colors hover:border-amber-400 hover:text-white"
+          >
+            {ind.name[locale]}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 6 Industry Deep-Dive Matrix */}
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <h2 class="text-2xl font-bold text-ink-900">
+        {isEn ? 'Six Core Export Sectors' : '六大重点出口行业润滑匹配'}
+      </h2>
+
+      <div class="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface">
+        {INDUSTRIES.map((ind) => {
+          const matched = PRODUCTS.filter((p) => p.industries.includes(ind.id));
+          return (
+            <div id={ind.id} class="scroll-mt-24 grid gap-6 p-6 lg:grid-cols-12">
+              <div class="lg:col-span-4 space-y-2">
+                <h3 class="text-lg font-bold text-ink-900">{ind.name[locale]}</h3>
+                <div class="font-mono text-xs font-semibold text-amber-600 tabular-spec">{ind.tempOrLoadTag}</div>
+                <p class="text-sm leading-relaxed text-ink-700">{ind.painPoint[locale]}</p>
+              </div>
+              <div class="lg:col-span-8">
+                <div class="text-xs font-semibold text-ink-500">
+                  {isEn ? `Matched Products (${matched.length})` : `推荐对口产品（${matched.length} 款）`}
+                </div>
+                <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                  {matched.map((p) => (
+                    <a
+                      href={localizePath(`/products/${p.slug}`, locale)}
+                      class="group flex items-center justify-between gap-3 rounded border border-line bg-canvas px-4 py-3 transition-colors hover:border-steel-900 hover:bg-surface"
+                    >
+                      <span class="min-w-0">
+                        <span class="block font-mono text-[11px] font-semibold text-amber-600">{p.sku}</span>
+                        <span class="mt-0.5 block text-sm font-semibold text-ink-900 group-hover:text-amber-600 truncate">
+                          {p.shortTitle[locale]}
+                        </span>
+                      </span>
+                      <span class="font-mono text-xs text-ink-500 group-hover:text-amber-600">→</span>
+                    </a>
+                  ))}
+                </div>
+                <div class="mt-3">
+                  <a href={`${productsBase}?industry=${ind.id}`} class="text-xs font-semibold text-amber-600 hover:underline">
+                    {isEn ? 'Open shareable filtered catalog for this sector →' : '打开该行业专属筛选清单（可直接分享给客户）→'}
+                  </a>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {/* Verified Field Case Studies */}
+  <section class="border-y border-line bg-steel-900 py-16 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">
+          {isEn ? 'Field Validation Case Studies' : '代表性工业现场替换案例'}
+        </h2>
+        <p class="mt-2 text-sm text-steel-200">
+          {isEn
+            ? 'Anonymized industrial deployments demonstrating measurable wear reduction, thermal stability, and drop-in compatibility.'
+            : '来自发电厂、氧化铝厂与汽车涂装车间的真实脱敏工况对比。'}
+        </p>
+      </div>
+
+      <div class="mt-8 space-y-6">
+        {CASE_STUDIES.map((cs) => (
+          <article class="rounded-md border border-line-dark bg-steel-800/80 p-6 sm:p-8">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div class="max-w-3xl">
+                <h3 class="text-xl font-bold text-white">{cs.title[locale]}</h3>
+                <p class="mt-1 text-xs font-semibold text-amber-300">{cs.equipment[locale]}</p>
+              </div>
+              <a
+                href={localizePath(`/products/${cs.productSlug}`, locale)}
+                class="self-start rounded border border-amber-400 px-3.5 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-400 hover:text-steel-950 transition-colors shrink-0"
+              >
+                {isEn ? 'View Matched Product →' : '查看对应产品参数 →'}
+              </a>
+            </div>
+
+            <div class="mt-6 grid gap-6 md:grid-cols-3 text-sm">
+              <div>
+                <h4 class="text-xs font-semibold text-steel-300">{isEn ? 'Operating Challenge' : '原工况问题'}</h4>
+                <p class="mt-1.5 leading-relaxed text-steel-200">{cs.challenge[locale]}</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold text-steel-300">{isEn ? 'Engineering Solution' : '中圣汉能方案'}</h4>
+                <p class="mt-1.5 leading-relaxed text-steel-200">{cs.solution[locale]}</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold text-steel-300">{isEn ? 'Measured Outcome' : '现场实测结果'}</h4>
+                <p class="mt-1.5 leading-relaxed text-white">{cs.result[locale]}</p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-4 border-t border-line-dark pt-5 max-w-2xl">
+              {cs.metrics.map((m) => (
+                <div>
+                  <div class="font-mono text-lg font-bold text-amber-300 tabular-spec">{m.value}</div>
+                  <div class="mt-0.5 text-xs text-steel-300">{m.label[locale]}</div>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Engineering Selection Guides */}
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold text-ink-900 sm:text-3xl">
+          {isEn ? 'Lubricant Selection Engineering Notes' : '工业润滑选型技术参考'}
+        </h2>
+        <p class="mt-2 text-sm text-ink-700">
+          {isEn
+            ? 'Practical checklists prepared by our formulation engineers for plant maintenance teams and overseas distributors.'
+            : '由技术研发工程师整理的高温链条油、特种润滑脂及腐蚀气源机组选油实用指南。'}
+        </p>
+      </div>
+
+      <div class="mt-8 space-y-4">
+        {TECHNICAL_GUIDES.map((guide, i) => (
+          <details open={i === 0} class="group rounded-md border border-line bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
+              <div>
+                <span class="font-mono text-xs font-semibold text-amber-600">{guide.tag[locale]}</span>
+                <h3 class="mt-1 text-base font-bold text-ink-900 sm:text-lg">{guide.title[locale]}</h3>
+              </div>
+              <span class="font-mono text-lg text-ink-500 transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div class="border-t border-line px-6 py-5 text-sm">
+              <p class="leading-relaxed text-ink-700">{guide.summary[locale]}</p>
+              <ul class="mt-4 space-y-2.5 text-ink-900">
+                {guide.keyPoints[locale].map((pt) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true"></span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-4">
+                <a
+                  href={localizePath(`/products/${guide.relatedProductSlug}`, locale)}
+                  class="text-xs font-semibold text-steel-900 hover:text-amber-600 hover:underline"
+                >
+                  {isEn ? 'See Related Product Specifications →' : '查看对应产品技术规格 →'}
+                </a>
+                <button
+                  type="button"
+                  data-open-inquiry
+                  data-inquiry-type="quote"
+                  data-product-name={guide.title.en}
+                  class="text-xs font-semibold text-amber-600 hover:underline cursor-pointer"
+                >
+                  {isEn ? 'Consult an Application Engineer' : '向应用工程师咨询选型'}
+                </button>
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

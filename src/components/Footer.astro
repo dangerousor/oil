@@ -1,0 +1,94 @@
+---
+import { SITE, localizePath, buildWhatsAppUrl, type Locale } from '../data/site';
+import { getUI } from '../data/i18n';
+import { CATEGORIES } from '../data/products';
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUI(locale);
+const year = new Date().getFullYear();
+const waUrl = buildWhatsAppUrl(
+  locale === 'en'
+    ? 'Hello ZHONGSHENG HANERGY, I would like to inquire about your industrial lubricants.'
+    : '您好，中圣汉能，我想咨询贵司工业润滑油/脂的出口合作与报价。'
+);
+---
+
+<footer class="border-t border-line-dark bg-steel-950 text-steel-300">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      {/* Brand & Legal Entity */}
+      <div class="lg:col-span-4 space-y-4">
+        <BrandMark dark={true} />
+        <p class="text-sm leading-relaxed text-steel-300">
+          {t.footer.tagline}
+        </p>
+        <p class="text-xs font-medium text-amber-300">
+          {t.footer.isoNote}
+        </p>
+      </div>
+
+      {/* Navigation */}
+      <div class="lg:col-span-2">
+        <h3 class="text-sm font-semibold text-white">{t.footer.navTitle}</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href={localizePath('/', locale)} class="hover:text-white transition-colors">{locale === 'en' ? 'Home' : '网站首页'}</a></li>
+          <li><a href={localizePath('/products', locale)} class="hover:text-white transition-colors">{t.nav.products}</a></li>
+          <li><a href={localizePath('/applications', locale)} class="hover:text-white transition-colors">{t.nav.applications}</a></li>
+          <li><a href={localizePath('/about', locale)} class="hover:text-white transition-colors">{t.nav.about}</a></li>
+          <li><a href={localizePath('/resources', locale)} class="hover:text-white transition-colors">{t.nav.resources}</a></li>
+          <li><a href={localizePath('/contact', locale)} class="hover:text-white transition-colors">{t.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      {/* Product Series */}
+      <div class="lg:col-span-3">
+        <h3 class="text-sm font-semibold text-white">{t.footer.seriesTitle}</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {CATEGORIES.map((cat) => (
+            <li>
+              <a
+                href={`${localizePath('/products', locale)}?category=${cat.id}`}
+                class="hover:text-white transition-colors"
+              >
+                {cat.shortName[locale]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Export Desk */}
+      <div class="lg:col-span-3 space-y-3 text-sm">
+        <h3 class="text-sm font-semibold text-white">{t.footer.contactTitle}</h3>
+        <p class="font-medium text-white leading-snug">{SITE.legalName[locale]}</p>
+        <p class="text-xs leading-relaxed text-steel-300">{SITE.contact.address[locale]}</p>
+        <p class="text-xs text-amber-300">{SITE.contact.portAdvantage[locale]}</p>
+        <div class="space-y-1.5 pt-1 text-xs">
+          <div>
+            <span class="text-steel-300">Email: </span>
+            <a href={`mailto:${SITE.contact.email}`} class="font-mono text-white hover:text-amber-300">{SITE.contact.email}</a>
+          </div>
+          <div>
+            <span class="text-steel-300">Tel: </span>
+            <span class="font-mono text-white">{SITE.contact.phoneDisplay}</span>
+          </div>
+          <div>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-amber-300 hover:underline">
+              WhatsApp: {SITE.contact.mobileDisplay} ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-line-dark pt-6 text-xs text-steel-300 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.legalName.en} {t.footer.rights}</p>
+      <p class="font-mono text-[11px] text-steel-300">{SITE.contact.workingHours[locale]}</p>
+    </div>
+  </div>
+</footer>

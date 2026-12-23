@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, localizePath, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+
+const rdCredentials = [
+  { value: '50+ Years', label: isEn ? 'Nano-additive research with Ocean University of China' : '中国海洋大学材料与工程研究院技术积累' },
+  { value: '6 + 10', label: isEn ? 'National invention & utility model patents' : '6 项国家专利 + 10 项实用新型专利' },
+  { value: 'Carbon Journal', label: isEn ? 'Peer-reviewed international tribology & material publication' : '美国《CARBON》专业期刊学术论文发表' },
+  { value: '100%', label: isEn ? 'Batch QC inspection before drumming & ocean dispatch' : '每批次出厂实验室全检并配套 COA 报告' },
+];
+
+const oemCapabilities = isEn
+  ? [
+      'Competitor cross-referencing & drop-in performance matching from customer TDS or oil samples',
+      'Custom viscosity, TBN, anti-wear, and cold-pour formulation tuning for regional climates',
+      'Small-batch pilot runs before full 20GP / 40HQ container commitment',
+      'Private-label OEM drum & pail branding (18L, 20L, 50kg, 180kg, 200L, 230kg, 1000L IBC)',
+      'In-service used-oil testing support (viscosity, TAN/TBN, wear particle evaluation)',
+      'Export documentation kit: English TDS, 16-section GHS MSDS, COA & ocean transport appraisal',
+    ]
+  : [
+      '支持依据客户现用进口品牌 TDS 或寄来油样进行 1 对 1 性能匹配与替代开发',
+      '可按目的国气候与设备工况定制调整粘度等级、总碱值 TBN、抗磨体系与低温倾点',
+      '支持小批量中试与免费实验室试样测试，验证满意后再放大整柜采购',
+      '支持全套 OEM / ODM 贴牌灌装（18L/20L 桶、50kg/180kg/200L/230kg 钢桶及 1000L IBC 吨桶）',
+      '提供在用油理化与磨粒状态跟踪分析，辅助终端电厂与矿山安全延长换油周期',
+      '配套全套出口清关技术文件：英文 TDS、16 项 GHS MSDS、批次 COA 与海运鉴定支持',
+    ];
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={localizePath('/about', locale)}
+  title={isEn ? 'Factory, R&D & Quality Control — Shandong Gaomi Plant' : '工厂实力、研发合作与品控认证 — 山东高密制造基地'}
+  description={
+    isEn
+      ? 'Inside ZHONGSHENG HANERGY (SHANDONG) ENERGY TECHNOLOGY CO., LTD.: 20,000+ m² ISO 9001 & 14001 certified plant near Qingdao Port, Ocean University of China R&D partnership, and OEM/ODM export blending.'
+      : '了解中圣汉能（山东）能源科技有限公司：山东高密 20,000+㎡ 自有工厂、紧邻青岛港出口优势、中国海洋大学产学研合作、ISO 9001 & 14001 双认证及 OEM/ODM 定制生产能力。'
+  }
+>
+  <section class="border-b border-line-dark bg-steel-900 py-14 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            {SITE.legalName[locale]}
+          </h1>
+          <p class="text-base leading-relaxed text-steel-200">
+            {isEn
+              ? 'We are a direct Chinese manufacturer specializing in high-temperature, heavy-load, fire-resistant, and specialty industrial lubricants — combining Qingdao R&D collaboration with our 20,000+ m² automated blending and grease plant in Gaomi, Shandong.'
+              : '中圣汉能（山东）能源科技有限公司专注于高温、重载、抗燃与长寿命苛刻工况工业润滑油及功能液体研发生产。青岛研发团队与山东高密 20,000+㎡ 自有制造基地协同运作，距青岛港约 70 公里，具备高效稳定的全球海运出口履约能力。'}
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="rounded-md border border-line-dark bg-steel-800 p-6 space-y-4">
+            <h2 class="text-base font-bold text-white">
+              {isEn ? 'Plant Tour & Live Workshop Verification' : '实地验厂与线上视频巡厂'}
+            </h2>
+            <p class="text-sm leading-relaxed text-steel-300">
+              {isEn
+                ? 'Overseas buyers and third-party inspectors (SGS / Intertek / BV) are welcome to audit our Gaomi manufacturing plant or inspect live via video call.'
+                : '欢迎海外客户及 SGS / Intertek / BV 等第三方验货机构莅临山东高密工厂实地考察，或通过视频连线实时查验调合车间、灌装线与实验室。'}
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button
+                type="button"
+                data-open-video
+                data-video-url={SITE.media.factoryVideoUrl}
+                class="rounded bg-amber-400 px-4 py-2.5 text-sm font-semibold text-steel-950 hover:bg-amber-300 cursor-pointer"
+              >
+                {isEn ? '▶ Watch Plant Tour' : '▶ 观看工厂巡礼视频'}
+              </button>
+              <a
+                href={localizePath('/contact', locale)}
+                class="rounded border border-steel-300/40 px-4 py-2.5 text-sm font-semibold text-white hover:border-amber-400"
+              >
+                {isEn ? 'Book Plant Visit' : '预约验厂 / 考察'}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* R&D Heritage Ledger */}
+  <section class="border-b border-line bg-surface">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        {rdCredentials.map((c) => (
+          <div class="py-7 sm:px-6 first:sm:pl-0 last:lg:pr-0">
+            <div class="font-display text-2xl font-bold text-steel-900">{c.value}</div>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-700">{c.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Manufacturing, Logistics & Certifications */}
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6 space-y-4">
+          <h2 class="text-2xl font-bold text-ink-900">
+            {isEn ? 'Manufacturing Base & Qingdao Port Advantage' : '自有制造基地与青岛港出口区位优势'}
+          </h2>
+          <p class="text-sm leading-relaxed text-ink-700 sm:text-base">
+            {isEn
+              ? 'Located at the Zean Ave & Yian Ave intersection in Gaomi, Weifang, Shandong, our 20,000+ m² facility integrates base-oil storage tanks, vacuum refining and heated blending kettles, specialty grease reactors, automated 18L–200L drumming lines, and an in-house tribology & analytical QC laboratory.'
+              : '生产基地坐落于山东省潍坊市高密市夏庄镇泽安大道与夷安大道交叉口，占地 20,000 余平方米，配备基础油罐区、真空精制与调合反应釜、特种润滑脂生产线、18L–200L 自动化灌装线以及独立的理化与摩擦学品控检测室。'}
+          </p>
+          <p class="text-sm leading-relaxed text-ink-700 sm:text-base">
+            {isEn
+              ? 'Positioned just ~70 km inland from Qingdao Port — one of the world’s top container ports — we shorten inland drayage, cut export logistics costs on heavy drums and IBCs, and maintain reliable ocean sailings to Southeast Asia, Middle East, Africa, Europe, CIS, and Latin America.'
+              : '厂区距离全球枢纽大港——青岛港仅约 70 公里，大幅缩短重货钢桶与 IBC 吨桶的内陆拖车时间与物流成本，每周拥有发往东南亚、中东、非洲、欧洲、独联体及拉美地区的密集海运航线。'}
+          </p>
+        </div>
+
+        {/* ISO Certification Showcase (Ready for Real Scanned Certificate Drop-in) */}
+        <div class="lg:col-span-6">
+          <h2 class="text-2xl font-bold text-ink-900">
+            {isEn ? 'Quality & Environmental Certifications' : '管理体系认证与出厂品控'}
+          </h2>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-md border border-line bg-surface p-5">
+              {SITE.media.iso9001Image ? (
+                <img src={SITE.media.iso9001Image} alt="ISO 9001 Certificate" class="mb-4 w-full rounded border border-line" />
+              ) : (
+                <div class="mb-4 flex h-28 items-center justify-center rounded border border-line bg-canvas">
+                  <div class="text-center">
+                    <div class="font-mono text-lg font-bold text-steel-900">ISO 9001</div>
+                    <div class="mt-0.5 text-[11px] font-medium text-ink-500">Quality Management System</div>
+                  </div>
+                </div>
+              )}
+              <h3 class="text-sm font-bold text-ink-900">
+                {isEn ? 'ISO 9001 Quality Management' : 'ISO 9001 质量管理体系认证'}
+              </h3>
+              <p class="mt-1 text-xs leading-relaxed text-ink-700">
+                {isEn
+                  ? 'Raw material incoming verification, in-process viscosity & flash-point testing, and retained batch samples.'
+                  : '严格执行原料入厂复检、调合过程理化测试、批次留样与出厂 COA 签发流程。'}
+              </p>
+            </div>
+
+            <div class="rounded-md border border-line bg-surface p-5">
+              {SITE.media.iso14001Image ? (
+                <img src={SITE.media.iso14001Image} alt="ISO 14001 Certificate" class="mb-4 w-full rounded border border-line" />
+              ) : (
+                <div class="mb-4 flex h-28 items-center justify-center rounded border border-line bg-canvas">
+                  <div class="text-center">
+                    <div class="font-mono text-lg font-bold text-steel-900">ISO 14001</div>
+                    <div class="mt-0.5 text-[11px] font-medium text-ink-500">Environmental Management</div>
+                  </div>
+                </div>
+              )}
+              <h3 class="text-sm font-bold text-ink-900">
+                {isEn ? 'ISO 14001 Environmental System' : 'ISO 14001 环境管理体系认证'}
+              </h3>
+              <p class="mt-1 text-xs leading-relaxed text-ink-700">
+                {isEn
+                  ? 'Clean manufacturing controls and heavy-metal / chlorine-free specialty oil formulations.'
+                  : '绿色合规生产管理，核心特种润滑产品坚持无重金属、无氯等环保配方体系。'}
+              </p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <button
+              type="button"
+              data-open-inquiry
+              data-inquiry-type="tds"
+              data-product-name={isEn ? 'ISO 9001 & ISO 14001 Certificate Copies' : '索取 ISO 9001 / ISO 14001 证书副本'}
+              class="text-xs font-semibold text-amber-600 hover:underline cursor-pointer"
+            >
+              {isEn ? 'Request full PDF certificate copies for supplier qualification →' : '索取完整证书扫描件用于供应商准入审核 →'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* OEM / ODM Capabilities */}
+      <div class="rounded-md border border-line bg-surface p-7 sm:p-9">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="text-2xl font-bold text-ink-900">
+              {isEn ? 'OEM / ODM Private Label & Custom Formulation' : 'OEM / ODM 贴牌代工与定制化研发'}
+            </h2>
+            <p class="mt-2 text-sm text-ink-700">
+              {isEn
+                ? 'Trusted by regional lubricant brands, industrial machinery OEMs, and heavy-industry maintenance contractors.'
+                : '全面赋能海外润滑油区域品牌商、设备主机厂与大型工业维保服务商。'}
+            </p>
+          </div>
+          <button
+            type="button"
+            data-open-inquiry
+            data-inquiry-type="oem"
+            class="self-start rounded bg-steel-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-steel-800 cursor-pointer shrink-0"
+          >
+            {isEn ? 'Discuss OEM Cooperation' : '洽谈 OEM / 定制合作'}
+          </button>
+        </div>
+
+        <ul class="mt-6 grid gap-3.5 md:grid-cols-2 text-sm text-ink-900">
+          {oemCapabilities.map((cap) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true"></span>
+              <span class="leading-relaxed">{cap}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

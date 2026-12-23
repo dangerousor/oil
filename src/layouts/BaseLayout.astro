@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import { SITE, localizePath, type Locale } from '../data/site';
+import { getUI } from '../data/i18n';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import InquiryDrawer from '../components/InquiryDrawer.astro';
+import FactoryVideoModal from '../components/FactoryVideoModal.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  currentPath: string;
+  productContext?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { locale, title, description, currentPath, productContext, jsonLd } = Astro.props;
+const t = getUI(locale);
+const fullTitle = title.includes('ZHONGSHENG HANERGY') || title.includes('中圣汉能')
+  ? title
+  : `${title} — ${t.siteTitleSuffix}`;
+
+const canonicalUrl = new URL(currentPath, SITE.domain).toString();
+const enUrl = new URL(localizePath(currentPath, 'en'), SITE.domain).toString();
+const zhUrl = new URL(localizePath(currentPath, 'zh'), SITE.domain).toString();
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.legalName.en,
+  alternateName: SITE.legalName.zh,
+  url: SITE.domain,
+  email: SITE.contact.email,
+  telephone: SITE.contact.phoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.contact.address.en,
+    addressLocality: 'Weifang',
+    addressRegion: 'Shandong',
+    addressCountry: 'CN',
+  },
+};
+---
+
+<!doctype html>
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    {/* OpenGraph & Social Share Metadata for WhatsApp / LinkedIn / Email */}
+    <meta property="og:type" content={jsonLd ? 'product' : 'website'} />
+    <meta property="og:site_name" content={SITE.brandShort} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class="min-h-screen flex flex-col bg-canvas text-ink-900">
+    <Header locale={locale} currentPath={currentPath} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <InquiryDrawer locale={locale} />
+    <FactoryVideoModal locale={locale} />
+    <WhatsAppFloat locale={locale} productContext={productContext} />
+  </body>
+</html>

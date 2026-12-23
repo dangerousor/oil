@@ -1,0 +1,109 @@
+---
+import type { ProductItem } from '../data/products';
+
+interface Props {
+  product: ProductItem;
+  size?: 'card' | 'detail';
+}
+
+const { product, size = 'card' } = Astro.props;
+const isDetail = size === 'detail';
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden bg-surface-alt border border-line flex items-center justify-center',
+    isDetail
+      ? product.image
+        ? 'aspect-[16/10] rounded-md'
+        : 'min-h-[210px] sm:min-h-[240px] rounded-md'
+      : 'aspect-[16/10] rounded-t-md border-x-0 border-t-0',
+  ]}
+>
+  {product.image ? (
+    <img
+      src={product.image}
+      alt={product.name.en}
+      class="h-full w-full object-contain p-4"
+      loading={isDetail ? 'eager' : 'lazy'}
+    />
+  ) : (
+    <div
+      class:list={[
+        'relative flex h-full w-full items-center justify-between gap-4 bg-gradient-to-br from-[#F4F6F8] to-[#E6ECF2]',
+        isDetail ? 'px-5 py-6 sm:px-8' : 'px-5 py-4',
+      ]}
+    >
+      {/* Left technical specification plate */}
+      <div class="z-10 min-w-0 flex-1 flex flex-col justify-center gap-2.5">
+        <div>
+          <span class="inline-block rounded bg-steel-900 px-2 py-0.5 font-mono text-[11px] font-medium tracking-wide text-amber-300">
+            {product.sku}
+          </span>
+          <p class:list={['mt-2 font-display font-semibold text-ink-900 leading-snug', isDetail ? 'text-lg sm:text-xl' : 'text-sm']}>
+            {product.shortTitle.en}
+          </p>
+        </div>
+        {isDetail && (
+          <div class="flex flex-wrap gap-1.5">
+            {product.gradeBadges.map((badge) => (
+              <span class="rounded border border-line bg-surface px-2 py-0.5 font-mono text-[11px] font-medium text-ink-900 tabular-spec">
+                {badge}
+              </span>
+            ))}
+          </div>
+        )}
+        <div class="space-y-0.5">
+          <div class="font-mono text-[11px] font-medium text-ink-700 tabular-spec">{product.tempRange}</div>
+          <div class="text-[11px] text-ink-500">{product.packaging.slice(0, 2).join(' · ')}</div>
+        </div>
+      </div>
+
+      {/* Right precision industrial container SVG illustration (replaced seamlessly when Blender render is added) */}
+      <div class:list={['shrink-0', isDetail ? 'w-32 h-32 sm:w-44 sm:h-44' : 'w-28 h-28']}>
+        {product.containerStyle === 'ibc-fluid' ? (
+          <svg viewBox="0 0 160 160" fill="none" class="h-full w-full" aria-hidden="true">
+            <rect x="22" y="132" width="116" height="12" rx="2" fill="#0E1B29"/>
+            <rect x="26" y="28" width="108" height="104" rx="5" fill="#FFFFFF" stroke="#0E1B29" stroke-width="2.5"/>
+            <path d="M26 56H134M26 84H134M26 112H134M56 28V132M104 28V132" stroke="#556677" stroke-width="1.5"/>
+            <rect x="46" y="48" width="68" height="44" rx="2" fill="#0E1B29"/>
+            <rect x="46" y="48" width="68" height="9" fill="#E09F2D"/>
+            <text x="80" y="75" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="10" font-weight="600">1000L IBC</text>
+            <text x="80" y="86" text-anchor="middle" fill="#F0B84C" font-family="monospace" font-size="7">ZSHE EXPORT</text>
+            <rect x="68" y="18" width="24" height="10" rx="2" fill="#16273A"/>
+            <circle cx="80" cy="122" r="5" fill="#E09F2D" stroke="#0E1B29" stroke-width="1.5"/>
+          </svg>
+        ) : product.containerStyle === 'pail-grease' || product.containerStyle === 'pail-20' ? (
+          <svg viewBox="0 0 160 160" fill="none" class="h-full w-full" aria-hidden="true">
+            <ellipse cx="80" cy="138" rx="46" ry="7" fill="#CFD8E3"/>
+            <path d="M40 42H120L114 134C114 137 99 140 80 140C61 140 46 137 46 134L40 42Z" fill="#0E1B29"/>
+            <ellipse cx="80" cy="42" rx="40" ry="7" fill="#243A52" stroke="#0E1B29" stroke-width="2"/>
+            <path d="M43 68H117V108H43V68Z" fill="#FFFFFF"/>
+            <rect x="43" y="68" width="74" height="8" fill="#E09F2D"/>
+            <text x="80" y="90" text-anchor="middle" fill="#0E1B29" font-family="monospace" font-size="9.5" font-weight="700">
+              {product.containerStyle === 'pail-grease' ? '18–180 KG' : '20L / 208L'}
+            </text>
+            <text x="80" y="102" text-anchor="middle" fill="#435364" font-family="monospace" font-size="7.5">ZHONGSHENG HANERGY</text>
+            <path d="M38 40C38 35 122 35 122 40" stroke="#E09F2D" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        ) : (
+          <svg viewBox="0 0 160 160" fill="none" class="h-full w-full" aria-hidden="true">
+            <ellipse cx="80" cy="140" rx="44" ry="7" fill="#CFD8E3"/>
+            <rect x="42" y="24" width="76" height="114" rx="4" fill="#0E1B29"/>
+            <ellipse cx="80" cy="24" rx="38" ry="6" fill="#243A52" stroke="#0E1B29" stroke-width="2"/>
+            <rect x="40" y="50" width="80" height="4" rx="2" fill="#243A52"/>
+            <rect x="40" y="108" width="80" height="4" rx="2" fill="#243A52"/>
+            <rect x="42" y="58" width="76" height="44" fill="#FFFFFF"/>
+            <rect x="42" y="58" width="76" height="9" fill="#E09F2D"/>
+            <text x="80" y="81" text-anchor="middle" fill="#0E1B29" font-family="monospace" font-size="10" font-weight="700">
+              {product.containerStyle === 'drum-230' ? '230 KG' : '200L DRUM'}
+            </text>
+            <text x="80" y="94" text-anchor="middle" fill="#435364" font-family="monospace" font-size="7">ZHONGSHENG HANERGY</text>
+            <circle cx="64" cy="24" r="3" fill="#E09F2D"/>
+            <circle cx="96" cy="24" r="2" fill="#B8C8D8"/>
+          </svg>
+        )}
+      </div>
+    </div>
+  )}
+</div>

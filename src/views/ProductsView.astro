@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductVisual from '../components/ProductVisual.astro';
+import { localizePath, type Locale } from '../data/site';
+import { getUI } from '../data/i18n';
+import { CATEGORIES, INDUSTRIES, PRODUCTS } from '../data/products';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUI(locale);
+const isEn = locale === 'en';
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={localizePath('/products', locale)}
+  title={isEn ? 'Industrial Lubricant & Grease Catalog (21 Flagship SKUs)' : '工业特种润滑油与润滑脂产品中心（21 款主力型号）'}
+  description={
+    isEn
+      ? 'Filter our 7 industrial lubricant series by category, sector, or viscosity grade: phosphate ester EHC fluids, synthetic open gear oils, PFPE & polyurea greases, chain oils, hydraulic and mining fluids.'
+      : '按 7 大工业油品分类、6 大行业或关键词筛选中圣汉能出口产品：抗燃液压油、开闭式齿轮油脂、PFPE/聚脲/复合磺酸钙高温脂、高温链条油、燃气机油、煤矿支架浓缩液与金属加工液。'
+  }
+>
+  <section class="border-b border-line-dark bg-steel-900 py-12 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            {isEn ? 'Industrial & Specialty Lubricant Catalog' : '工业特种润滑油与润滑脂目录'}
+          </h1>
+          <p class="mt-3 text-sm leading-relaxed text-steel-200 sm:text-base">
+            {isEn
+              ? '21 flagship export formulations across 7 series — plus 30+ additional in-plant formulations and custom OEM/ODM blending available on request.'
+              : '精选 7 大出口主力工业系列共 21 款代表产品，同时具备 50+ 在产工业配方库与按工况定制/OEM 贴牌能力。'}
+          </p>
+        </div>
+        <button
+          type="button"
+          data-open-inquiry
+          data-inquiry-type="oem"
+          class="self-start rounded bg-amber-400 px-4 py-2.5 text-sm font-semibold text-steel-950 hover:bg-amber-300 cursor-pointer shrink-0"
+        >
+          {isEn ? 'Need Cross-Reference / Custom Formula?' : '发竞品型号匹配 / 定制配方'}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {/* Sticky Industrial Selector Bar (Desktop sticky; compact non-blocking scroll on mobile) */}
+  <section class="lg:sticky lg:top-16 z-30 border-b border-line bg-surface/95 backdrop-blur-sm">
+    <div class="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="relative flex-1 max-w-xl">
+          <label for="catalog-search" class="sr-only">{t.common.searchPlaceholder}</label>
+          <input
+            id="catalog-search"
+            type="search"
+            placeholder={t.common.searchPlaceholder}
+            class="w-full rounded border border-line bg-canvas px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-500 focus:border-steel-900 focus:bg-surface focus:outline-none"
+          />
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <label for="industry-select" class="font-semibold text-ink-700 shrink-0">
+            {isEn ? 'Sector:' : '按行业:'}
+          </label>
+          <select
+            id="industry-select"
+            class="min-w-0 flex-1 sm:flex-none rounded border border-line bg-surface px-3 py-2 text-xs font-medium text-ink-900 focus:border-steel-900 focus:outline-none"
+          >
+            <option value="all">{t.common.allIndustries}</option>
+            {INDUSTRIES.map((ind) => (
+              <option value={ind.id}>{ind.name[locale]}</option>
+            ))}
+          </select>
+          <span id="catalog-count" class="font-mono text-ink-500 tabular-spec shrink-0">
+            {PRODUCTS.length} / {PRODUCTS.length}
+          </span>
+        </div>
+      </div>
+
+      {/* Category Filter Strip */}
+      <div class="flex flex-nowrap overflow-x-auto pb-1 gap-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0" role="tablist" aria-label={isEn ? 'Filter by product series' : '按产品系列筛选'}>
+        <button
+          type="button"
+          data-cat-btn="all"
+          class="cat-pill shrink-0 rounded border border-steel-900 bg-steel-900 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+        >
+          {t.common.allCategories} ({PRODUCTS.length})
+        </button>
+        {CATEGORIES.map((cat) => {
+          const count = PRODUCTS.filter((p) => p.category === cat.id).length;
+          return (
+            <button
+              type="button"
+              data-cat-btn={cat.id}
+              class="cat-pill shrink-0 rounded border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-ink-700 transition-colors hover:border-steel-900 hover:text-ink-900 cursor-pointer"
+            >
+              {cat.shortName[locale]} ({count})
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {/* Product Catalog Grid */}
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div id="product-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {PRODUCTS.map((product) => {
+          const searchBlob = [
+            product.sku,
+            product.name.en,
+            product.name.zh,
+            product.tagline.en,
+            product.tagline.zh,
+            ...product.gradeBadges,
+            ...product.standards,
+            ...product.applications.en,
+            ...product.applications.zh,
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return (
+            <article
+              data-product-card
+              data-category={product.category}
+              data-industries={product.industries.join(',')}
+              data-search={searchBlob}
+              class="flex flex-col overflow-hidden rounded-md border border-line bg-surface transition-shadow hover:shadow-md"
+            >
+              <a href={localizePath(`/products/${product.slug}`, locale)} class="block">
+                <ProductVisual product={product} size="card" />
+              </a>
+              <div class="flex flex-1 flex-col p-5">
+                <h2 class="text-base font-bold leading-snug text-ink-900">
+                  <a href={localizePath(`/products/${product.slug}`, locale)} class="hover:text-amber-600 transition-colors">
+                    {product.name[locale]}
+                  </a>
+                </h2>
+                <p class="mt-2 text-sm leading-relaxed text-ink-700 line-clamp-2">
+                  {product.tagline[locale]}
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {product.gradeBadges.map((b) => (
+                    <span class="rounded bg-canvas px-2 py-0.5 font-mono text-[11px] font-medium text-ink-700 tabular-spec">
+                      {b}
+                    </span>
+                  ))}
+                </div>
+                <div class="mt-auto pt-5">
+                  <div class="flex items-center justify-between border-t border-line pt-4">
+                    <a
+                      href={localizePath(`/products/${product.slug}`, locale)}
+                      class="text-sm font-semibold text-steel-900 hover:text-amber-600"
+                    >
+                      {t.common.learnMore} →
+                    </a>
+                    <button
+                      type="button"
+                      data-open-inquiry
+                      data-inquiry-type="tds"
+                      data-product-name={`${product.sku} — ${product.shortTitle.en}`}
+                      class="text-xs font-semibold text-amber-600 hover:underline cursor-pointer"
+                    >
+                      {isEn ? 'Quote / TDS' : '询价 / TDS'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Smart Custom-Formulation Empty State */}
+      <div
+        id="catalog-empty"
+        class="hidden rounded-md border border-line bg-surface p-10 text-center"
+      >
+        <h2 class="text-lg font-bold text-ink-900">
+          {isEn
+            ? 'No Exact Match in Our 21 Featured Grades — We Produce 50+ Active Formulas'
+            : '当前精选目录未精确匹配 — 我们工厂拥有 50+ 在产配方并支持按工况定制'}
+        </h2>
+        <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-700">
+          {isEn
+            ? 'Send your equipment type, target viscosity, or competitor lubricant grade directly to our engineering team for a 24-hour cross-reference recommendation.'
+            : '把您的设备工况、目标粘度或现用进口品牌型号直接发给工程师，24 小时内为您匹配厂内现货配方或定制试样方案。'}
+        </p>
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            id="empty-inquire-btn"
+            data-open-inquiry
+            data-inquiry-type="oem"
+            data-product-name=""
+            class="rounded bg-steel-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-steel-800 cursor-pointer"
+          >
+            {isEn ? 'Send Requirement to Engineers' : '将此需求发给技术工程师'}
+          </button>
+          <button
+            type="button"
+            id="reset-filters-btn"
+            class="rounded border border-line bg-canvas px-4 py-2.5 text-sm font-semibold text-ink-900 hover:bg-surface-alt cursor-pointer"
+          >
+            {isEn ? 'Reset Filters' : '重置全部筛选'}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const searchInput = document.getElementById('catalog-search');
+    const industrySelect = document.getElementById('industry-select');
+    const countEl = document.getElementById('catalog-count');
+    const emptyEl = document.getElementById('catalog-empty');
+    const emptyBtn = document.getElementById('empty-inquire-btn');
+    const resetBtn = document.getElementById('reset-filters-btn');
+    const catBtns = Array.from(document.querySelectorAll('[data-cat-btn]'));
+    const cards = Array.from(document.querySelectorAll('[data-product-card]'));
+
+    const params = new URLSearchParams(window.location.search);
+    let activeCat = params.get('category') || 'all';
+    let activeInd = params.get('industry') || 'all';
+    let query = params.get('q') || '';
+
+    if (searchInput && query) searchInput.value = query;
+    if (industrySelect && activeInd) industrySelect.value = activeInd;
+
+    function syncUrl() {
+      const next = new URLSearchParams();
+      if (activeCat !== 'all') next.set('category', activeCat);
+      if (activeInd !== 'all') next.set('industry', activeInd);
+      if (query.trim()) next.set('q', query.trim());
+      const qs = next.toString();
+      const newUrl = window.location.pathname + (qs ? '?' + qs : '');
+      window.history.replaceState({}, '', newUrl);
+    }
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      let visible = 0;
+
+      catBtns.forEach(function (btn) {
+        const isOn = btn.getAttribute('data-cat-btn') === activeCat;
+        btn.classList.toggle('bg-steel-900', isOn);
+        btn.classList.toggle('border-steel-900', isOn);
+        btn.classList.toggle('text-white', isOn);
+        btn.classList.toggle('bg-canvas', !isOn);
+        btn.classList.toggle('border-line', !isOn);
+        btn.classList.toggle('text-ink-700', !isOn);
+      });
+
+      cards.forEach(function (card) {
+        const cat = card.getAttribute('data-category') || '';
+        const inds = (card.getAttribute('data-industries') || '').split(',');
+        const blob = card.getAttribute('data-search') || '';
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchInd = activeInd === 'all' || inds.includes(activeInd);
+        const matchQ = !q || blob.includes(q);
+        const show = matchCat && matchInd && matchQ;
+        card.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      });
+
+      if (countEl) countEl.textContent = visible + ' / ' + cards.length;
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      if (emptyBtn && q) emptyBtn.setAttribute('data-product-name', 'Custom Inquiry: ' + query.trim());
+      syncUrl();
+    }
+
+    catBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCat = btn.getAttribute('data-cat-btn') || 'all';
+        render();
+      });
+    });
+
+    industrySelect?.addEventListener('change', function () {
+      activeInd = industrySelect.value || 'all';
+      render();
+    });
+
+    searchInput?.addEventListener('input', function () {
+      query = searchInput.value || '';
+      render();
+    });
+
+    resetBtn?.addEventListener('click', function () {
+      activeCat = 'all';
+      activeInd = 'all';
+      query = '';
+      if (searchInput) searchInput.value = '';
+      if (industrySelect) industrySelect.value = 'all';
+      render();
+    });
+
+    render();
+  })();
+</script>
