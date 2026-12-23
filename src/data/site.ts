@@ -20,9 +20,9 @@ export const SITE = {
   // Replace with your production custom-domain export email & sales WhatsApp before launch
   contact: {
     email: 'export@zshanergy-lube.com',
-    phoneDisplay: '+86 536 2727088',
-    mobileDisplay: '+86 186 6163 2925',
-    whatsappNumber: '8618661632925', // digits only with country code, no '+'
+    phoneDisplay: '+86 150 5227 6999',
+    mobileDisplay: '+86 150 5227 6999',
+    whatsappNumber: '8615052276999', // digits only with country code, no '+'
     contactPerson: {
       en: 'Mr. Wang (Export & Technical Director)',
       zh: '王总（外贸与技术负责人）',
