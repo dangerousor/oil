@@ -14,10 +14,11 @@ interface Props {
   description: string;
   currentPath: string;
   productContext?: string;
+  ogImage?: string;
   jsonLd?: Record<string, unknown>;
 }
 
-const { locale, title, description, currentPath, productContext, jsonLd } = Astro.props;
+const { locale, title, description, currentPath, productContext, ogImage = '/images/og-cover.png', jsonLd } = Astro.props;
 const t = getUI(locale);
 const fullTitle = title.includes('ZHONGSHENG HANERGY') || title.includes('中圣汉能')
   ? title
@@ -26,6 +27,7 @@ const fullTitle = title.includes('ZHONGSHENG HANERGY') || title.includes('中圣
 const canonicalUrl = new URL(currentPath, SITE.domain).toString();
 const enUrl = new URL(localizePath(currentPath, 'en'), SITE.domain).toString();
 const zhUrl = new URL(localizePath(currentPath, 'zh'), SITE.domain).toString();
+const ogImageUrl = new URL(ogImage, SITE.domain).toString();
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -64,10 +66,14 @@ const orgSchema = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

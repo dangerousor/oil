@@ -4,6 +4,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   // Category 1: Fire-Resistant & Power Fluids (4)
   {
     slug: 'triaryl-phosphate-ester-ehc',
+    image: '/images/products/triaryl-phosphate-ester-ehc.webp',
     sku: 'ZSHE-EHC46',
     category: 'fire-resistant-power',
     industries: ['power-generation'],
@@ -68,6 +69,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'synthetic-ester-hfdu-fluid',
+    image: '/images/products/synthetic-ester-hfdu-fluid.webp',
     sku: 'ZSHE-HFDU46',
     category: 'fire-resistant-power',
     industries: ['steel-metallurgy', 'power-generation'],
@@ -129,6 +131,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'water-glycol-hfc-fluid',
+    image: '/images/products/water-glycol-hfc-fluid.webp',
     sku: 'ZSHE-HFC46',
     category: 'fire-resistant-power',
     industries: ['steel-metallurgy', 'metalworking'],
@@ -190,6 +193,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'industrial-turbine-oil',
+    image: '/images/products/industrial-turbine-oil.webp',
     sku: 'ZSHE-TB32/46',
     category: 'fire-resistant-power',
     industries: ['power-generation'],
@@ -253,6 +257,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   // Category 2: Open & Enclosed Gear Lubricants (3)
   {
     slug: 'synthetic-open-gear-lubricant',
+    image: '/images/products/synthetic-open-gear-lubricant.webp',
     sku: 'ZSHE-OG6000/18000',
     category: 'industrial-gear',
     industries: ['mining-cement', 'power-generation', 'steel-metallurgy'],
@@ -317,6 +322,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'synthetic-enclosed-gear-oil',
+    image: '/images/products/synthetic-enclosed-gear-oil.webp',
     sku: 'ZSHE-CKD-SYN',
     category: 'industrial-gear',
     industries: ['mining-cement', 'steel-metallurgy', 'wind-energy'],
@@ -378,6 +384,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'wind-turbine-pitch-bearing-grease',
+    image: '/images/products/wind-turbine-pitch-bearing-grease.webp',
     sku: 'ZSHE-WD-OG/BR',
     category: 'industrial-gear',
     industries: ['wind-energy'],
@@ -441,6 +448,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   // Category 3: High-Temperature & Specialty Greases (4)
   {
     slug: 'pfpe-chemical-resistant-grease',
+    image: '/images/products/pfpe-chemical-resistant-grease.webp',
     sku: 'ZSHE-PFPE280',
     category: 'specialty-grease',
     industries: ['steel-metallurgy', 'metalworking', 'power-generation'],
@@ -503,6 +511,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'polyurea-high-temp-sintering-grease',
+    image: '/images/products/polyurea-high-temp-sintering-grease.webp',
     sku: 'ZSHE-PU220',
     category: 'specialty-grease',
     industries: ['steel-metallurgy', 'mining-cement', 'power-generation'],
@@ -564,6 +573,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'calcium-sulfonate-complex-grease',
+    image: '/images/products/calcium-sulfonate-complex-grease.webp',
     sku: 'ZSHE-CSC2',
     category: 'specialty-grease',
     industries: ['steel-metallurgy', 'marine-heavy-machinery', 'mining-cement'],
@@ -625,6 +635,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'high-temp-complex-lithium-grease',
+    image: '/images/products/high-temp-complex-lithium-grease.webp',
     sku: 'ZSHE-CLX123',
     category: 'specialty-grease',
     industries: ['mining-cement', 'marine-heavy-machinery', 'metalworking'],
@@ -688,6 +699,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   // Category 4: High-Temperature Chain Oils & Pastes (2)
   {
     slug: 'synthetic-high-temp-chain-oil',
+    image: '/images/products/synthetic-high-temp-chain-oil.webp',
     sku: 'ZSHE-HT200',
     category: 'high-temp-chain',
     industries: ['metalworking', 'steel-metallurgy'],
@@ -752,6 +764,7 @@ export const SPECIALTY_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'high-temp-anti-seize-compound',
+    image: '/images/products/high-temp-anti-seize-compound.webp',
     sku: 'ZSHE-AS1100',
     category: 'high-temp-chain',
     industries: ['power-generation', 'steel-metallurgy', 'mining-cement'],

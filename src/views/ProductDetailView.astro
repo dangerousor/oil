@@ -31,6 +31,7 @@ const productJsonLd = {
   name: product.name[locale],
   sku: product.sku,
   description: product.summary[locale],
+  ...(product.image ? { image: new URL(product.image, SITE.domain).toString() } : {}),
   brand: {
     '@type': 'Brand',
     name: SITE.brandShort,

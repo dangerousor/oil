@@ -4,6 +4,7 @@ export const INDUSTRIAL_PRODUCTS: ProductItem[] = [
   // Category 5: Gas Engine, Compressor & Marine Oils (4)
   {
     slug: 'low-ash-gas-engine-oil',
+    image: '/images/products/low-ash-gas-engine-oil.webp',
     sku: 'ZSHE-GE2000/3000',
     category: 'engine-compressor-marine',
     industries: ['power-generation'],
@@ -68,6 +69,7 @@ export const INDUSTRIAL_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'special-gas-compressor-oil',
+    image: '/images/products/special-gas-compressor-oil.webp',
     sku: 'ZSHE-CMP6000',
     category: 'engine-compressor-marine',
     industries: ['power-generation', 'mining-cement', 'steel-metallurgy'],
@@ -130,6 +132,7 @@ export const INDUSTRIAL_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'marine-cylinder-engine-oil',
+    image: '/images/products/marine-cylinder-engine-oil.webp',
     sku: 'ZSHE-MR4030/5030',
     category: 'engine-compressor-marine',
     industries: ['marine-heavy-machinery'],
@@ -190,6 +193,7 @@ export const INDUSTRIAL_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'low-vapor-vacuum-pump-oil',
+    image: '/images/products/low-vapor-vacuum-pump-oil.webp',
     sku: 'ZSHE-VP100',
     category: 'engine-compressor-marine',
     industries: ['metalworking', 'steel-metallurgy', 'power-generation'],
@@ -252,6 +256,7 @@ export const INDUSTRIAL_PRODUCTS: ProductItem[] = [
   // Category 6: Hydraulic & Mining Fluids (2)
   {
     slug: 'anti-wear-high-pressure-hydraulic-oil',
+    image: '/images/products/anti-wear-high-pressure-hydraulic-oil.webp',
     sku: 'ZSHE-HM46/HV46',
     category: 'hydraulic-mining',
     industries: ['marine-heavy-machinery', 'mining-cement', 'metalworking'],
@@ -313,6 +318,7 @@ export const INDUSTRIAL_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'coal-mining-hfas-concentrate',
+    image: '/images/products/coal-mining-hfas-concentrate.webp',
     sku: 'ZSHE-HFAS10/15/20',
     category: 'hydraulic-mining',
     industries: ['mining-cement'],
@@ -377,6 +383,7 @@ export const INDUSTRIAL_PRODUCTS: ProductItem[] = [
   // Category 7: Metalworking Fluids & Release Agents (2)
   {
     slug: 'cnc-cutting-stamping-metalworking-fluid',
+    image: '/images/products/cnc-cutting-stamping-metalworking-fluid.webp',
     sku: 'ZSHE-MW-CUT/STP',
     category: 'metalworking-release',
     industries: ['metalworking'],
@@ -437,6 +444,7 @@ export const INDUSTRIAL_PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'industrial-mold-release-rust-preventive',
+    image: '/images/products/industrial-mold-release-rust-preventive.webp',
     sku: 'ZSHE-RL-RP',
     category: 'metalworking-release',
     industries: ['metalworking', 'marine-heavy-machinery'],

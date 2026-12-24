@@ -12,7 +12,10 @@ const isDetail = size === 'detail';
 
 <div
   class:list={[
-    'relative overflow-hidden bg-surface-alt border border-line flex items-center justify-center',
+    'relative overflow-hidden border border-line flex items-center justify-center',
+    product.image
+      ? 'bg-gradient-to-b from-[#F4F6F8] to-[#E8EDF2]'
+      : 'bg-surface-alt',
     isDetail
       ? product.image
         ? 'aspect-[16/10] rounded-md'
@@ -21,12 +24,22 @@ const isDetail = size === 'detail';
   ]}
 >
   {product.image ? (
-    <img
-      src={product.image}
-      alt={product.name.en}
-      class="h-full w-full object-contain p-4"
-      loading={isDetail ? 'eager' : 'lazy'}
-    />
+    <>
+      <img
+        src={product.image}
+        alt={`${product.name.en} (${product.sku})`}
+        width="1600"
+        height="1000"
+        decoding="async"
+        class="h-full w-full object-cover"
+        loading={isDetail ? 'eager' : 'lazy'}
+      />
+      {!isDetail && (
+        <span class="pointer-events-none absolute top-3 left-3 rounded bg-steel-900/90 px-2 py-0.5 font-mono text-[11px] font-medium tracking-wide text-amber-300 backdrop-blur-xs">
+          {product.sku}
+        </span>
+      )}
+    </>
   ) : (
     <div
       class:list={[
